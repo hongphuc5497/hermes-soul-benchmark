@@ -21,7 +21,7 @@ import sys
 import time
 from pathlib import Path
 
-HERMES_BIN = os.path.expanduser("~/.local/bin/hermes")
+HERMES_BIN = os.environ.get("HERMES_BIN") or os.path.expanduser("~/.local/bin/hermes")
 SCRIPT_DIR = Path(__file__).parent
 DEFAULT_SCENARIOS = SCRIPT_DIR / "scenarios.json"
 

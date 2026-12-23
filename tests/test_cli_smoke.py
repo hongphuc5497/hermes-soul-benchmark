@@ -1,10 +1,12 @@
 import json
+import os
 import runpy
 import subprocess
 import sys
 import threading
 from pathlib import Path
 import unittest
+from unittest import mock
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -162,5 +164,12 @@ class ScenarioDataTests(unittest.TestCase):
         self.assertEqual(unknown_checks, [])
 
 
+    def test_hermes_bin_env_override(self):
+        env = {**os.environ, "HERMES_BIN": "/custom/hermes"}
+        with mock.patch.dict(os.environ, env):
+            self.assertEqual(runpy.run_path(str(CLI_PATH))["HERMES_BIN"], "/custom/hermes")
+        with mock.patch.dict(os.environ):
+            os.environ.pop("HERMES_BIN", None)
+            self.assertTrue(runpy.run_path(str(CLI_PATH))["HERMES_BIN"].endswith(".local/bin/hermes"))
 if __name__ == "__main__":
     unittest.main()
