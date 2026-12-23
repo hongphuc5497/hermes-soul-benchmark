@@ -108,5 +108,5 @@ For production use, pair with an LLM-as-judge evaluator.
 
 - [Hermes Agent](https://github.com/NousResearch/hermes-agent) installed
 - Two or more named Hermes profiles in `~/.hermes/profiles/` with valid config + API keys
-- Python 3.11+
+- Python 3.12+
 - Zero external dependencies (stdlib-only)
